@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecondLife — Люкс Маркетплейс</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">SecondLife</div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Поиск эксклюзивных вещей...">
+        </div>
+        <div class="header-controls">
+            <button class="nav-btn" id="btnOpenSell">➕ Продать</button>
+            <button class="nav-btn" id="btnOpenCart">🛒 (<span id="cartCount">0</span>)</button>
+        </div>
+    </header>
+
+    <div class="nav-bar" id="navBar">
+        <button class="nav-btn active">Все</button>
+        <button class="nav-btn">Одежда</button>
+        <button class="nav-btn">Техника</button>
+        <button class="nav-btn">Дом</button>
+        <button class="nav-btn">Аксессуары</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content product-detail-content">
+            <span class="close-btn" onclick="closeModal('productModal')">&times;</span>
+            <img id="detailImg" src="" alt="">
+            <h3 id="detailTitle"></h3>
+            <p id="detailDesc" style="font-size: 0.9rem; color: #444; line-height: 1.4; margin: 15px 0; text-align: left;"></p>
+            <p id="detailPrice"></p>
+            <button class="buy-btn" id="detailBuyBtn">В корзину</button>
+        </div>
+    </div>
+
+    <div id="sellModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal('sellModal')">&times;</span>
+        <h3>Новое объявление</h3>
+        <input type="text" id="iName" placeholder="Название">
+        <input type="number" id="iPrice" placeholder="Цена (сум)">
+        <textarea id="iDesc" placeholder="Описание товара..." style="width:100%; border-radius:12px; padding:10px; margin: 10px 0; border:1px solid rgba(0,0,0,0.1); font-family: inherit; resize: none; height: 80px;"></textarea>
+        
+        <div style="margin-bottom: 15px; display: flex; flex-direction: column; gap: 10px;">
+            <input type="text" id="iImgUrl" placeholder="Ссылка на фото (URL)">
+            <p style="margin: 0; font-size: 0.8rem; color: #666;">ИЛИ</p>
+            <input type="file" id="iFile" accept="image/*" style="display: none;">
+            <button class="nav-btn" onclick="document.getElementById('iFile').click()" style="width: 100%;">📁 Выбрать файл</button>
+            <small id="fileNameLabel" style="display: block; color: #d81b60;"></small>
+        </div>
+
+        <select id="iCat" style="margin-bottom: 15px; width: 100%;">
+            <option>Одежда</option>
+            <option>Техника</option>
+            <option>Дом</option>
+            <option>Аксессуары</option>
+        </select>
+        <button class="buy-btn" id="btnPublish">Опубликовать</button>
+    </div>
+</div>
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <h3>Ваша корзина</h3>
+            <div id="cartItems"></div>
+            <hr style="border: 0; border-top: 1px solid rgba(0,0,0,0.1); margin: 20px 0;">
+            <p>Итого: <b><span id="totalSum">0</span> сум</b></p>
+            <button class="buy-btn" id="btnToPayment">Оформить заказ</button>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <h3>Оформление заказа</h3>
+            <select id="paymentMethod">
+                <option>Click</option>
+                <option>Payme</option>
+                <option>Наличные при встрече</option>
+            </select>
+            <input type="text" id="userPhone" placeholder="+998 (__) ___-__-__">
+            <button class="buy-btn" id="btnFinish">Подтвердить</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
